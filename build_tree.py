@@ -41,9 +41,9 @@ SHORT = {
 }
 
 
-def n(en, ar, note, q=None, h=None, children=None):
+def n(en, ar, note, q=None, h=None, children=None, layer=None):
     return {"en": en, "ar": ar, "note": note, "q": q or [], "h": h or [],
-            "short": SHORT.get(en, en), "children": children or []}
+            "short": SHORT.get(en, en), "children": children or [], "layer": layer}
 
 
 H = lambda book, num, text="": {"book": book, "num": num, "text": text}
@@ -1282,10 +1282,12 @@ function select(n, opts = {}) {
   if (!n) return;
   $$('.node').forEach(g => g.classList.toggle('sel', +g.dataset.uid === n.uid));
   panelOpen = true;
+  const wasOpen = panelOpen;
   $('#panel').classList.add('open');
   $('#panel').style.setProperty('--accent', colorOf(n));
   document.body.classList.add('panel-open');
-  if (!opts.fromFocus && innerWidth > 900) requestAnimationFrame(fitToContent);
+  panelOpen = true;
+  if (!wasOpen && innerWidth > 900) { view.x -= 190; applyView(); }
   renderPanel(n);
   if (!opts.silent) history.replaceState(null, '', '#' + slug(n));
 }
@@ -1533,7 +1535,7 @@ stage.addEventListener('pointerup', e => {
     // click on empty space closes the panel
     panelOpen = false; $('#panel').classList.remove('open');
     document.body.classList.remove('panel-open');
-    requestAnimationFrame(() => { fitToContent(); declutter(); });
+    if (innerWidth > 900) { view.x += 190; applyView(); }
   }
   drag = null;
 });
@@ -1580,7 +1582,7 @@ $('#lab').onclick = e => {
 $('#pclose').onclick = () => {
   panelOpen = false; $('#panel').classList.remove('open');
   document.body.classList.remove('panel-open');
-  requestAnimationFrame(() => { fitToContent(); declutter(); });
+  if (innerWidth > 900) { view.x += 190; applyView(); }
 };
 document.addEventListener('keydown', e => {
   if (e.target.tagName === 'INPUT') return;
