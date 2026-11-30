@@ -51,7 +51,8 @@ H = lambda book, num, text="": {"book": book, "num": num, "text": text}
 TREE = n(
     "All Creation", "الخلق",
     "Allah is the Creator of all things, and He alone is the Creator. Before creation, "
-    "nothing existed besides Him.",
+    "nothing existed besides Him. The branches follow a chronological order where the "
+    "texts state a sequence, and are grouped by kind where the timing is not revealed.",
     q=[(39, 62, 62), (6, 102, 102)],
     h=[H("Bukhari", 3191, "Allah was, and nothing was before Him."),
        H("Bukhari", 7418)],
@@ -118,37 +119,7 @@ TREE = n(
                 "Every living thing was made from water.",
                 q=[(21, 30, 30), (24, 45, 45), (25, 54, 54)]),
           ]),
-        n("III · The Unseen Realms", "عالم الغيب",
-          "Known only through revelation; nothing is said of them beyond the texts.",
-          children=[
-              n("Bayt al-Ma‘mur", "البيت المعمور",
-                "The frequented house above the seventh heaven; seventy thousand angels enter it "
-                "each day and never return.",
-                q=[(52, 4, 4)], h=[H("Bukhari", 3207), H("Muslim", 162)]),
-              n("Sidrat al-Muntaha", "سدرة المنتهى",
-                "The lote tree at the utmost boundary, where the revelation of the Prophet ﷺ "
-                "reached its limit.",
-                q=[(53, 14, 16)], h=[H("Muslim", 162)]),
-              n("Jannah — Paradise", "الجنة",
-                "Already created and prepared for the God-fearing.",
-                q=[(3, 133, 133), (55, 46, 46)], h=[H("Bukhari", 2790)],
-                children=[
-                    n("Its people, and the Hur al-‘Ayn", "أهلها والحور العين",
-                      "Believers among mankind and jinn; and the pure companions prepared within.",
-                      q=[(55, 72, 72), (56, 22, 23), (55, 56, 56)]),
-                ]),
-              n("Jahannam — Hellfire", "جهنم",
-                "Already created and prepared for the disbelievers. Its fire is far hotter than "
-                "worldly fire.",
-                q=[(3, 131, 131), (74, 30, 30)],
-                h=[H("Bukhari", 3265,
-                     "Your ordinary fire is one of seventy parts of the Fire of Hell."),
-                   H("Muslim", 2843)]),
-              n("Barzakh", "البرزخ",
-                "The barrier between death and the resurrection.",
-                q=[(23, 100, 100)]),
-          ]),
-        n("IV · The Angels", "الملائكة",
+        n("III · The Angels", "الملائكة",
           "Created from light. They never disobey Allah and do exactly as commanded. They are not "
           "female, and the Qur'an rejects that claim.",
           q=[(66, 6, 6), (21, 19, 20), (43, 19, 19), (53, 27, 27)],
@@ -217,7 +188,7 @@ TREE = n(
                 "is relied on.",
                 q=[(2, 102, 102)]),
           ]),
-        n("V · The Jinn", "الجن",
+        n("IV · The Jinn", "الجن",
           "Created from smokeless fire, before mankind. Free-willed, with believers and "
           "disbelievers, as with humans.",
           q=[(15, 27, 27), (55, 15, 15), (51, 56, 56)],
@@ -265,7 +236,7 @@ TREE = n(
                      "Do not cleanse yourselves with dung or bones, for indeed they are the "
                      "provision of your brothers among the jinn.")]),
           ]),
-        n("VI · Mankind", "بنو آدم",
+        n("V · Mankind", "بنو آدم",
           "From one soul, made into nations and tribes that they may know one another; created in "
           "stages.",
           q=[(4, 1, 1), (49, 13, 13), (23, 12, 14)],
@@ -311,7 +282,9 @@ TREE = n(
                                                     "of the Ethiopians, and Yafith the father of "
                                                     "the Romans.")]),
                           n("Peoples sent prophets", "أقوام أُرسل إليهم",
-                            "Nations named in the Qur'an, each with its messenger and its end.",
+                            "Nations named in the Qur'an, each with its messenger and its end. "
+                            "Ordered by the narrative sequence where it is clear; relative timing "
+                            "of some peoples is not specified.",
                             children=[
                                 n("‘Ad — Hud", "عاد",
                                   "A people of great stature who rejected their messenger; destroyed "
@@ -320,20 +293,21 @@ TREE = n(
                                 n("Thamud — Salih", "ثمود",
                                   "Given the she-camel as a sign; they hamstrung it and were seized.",
                                   q=[(7, 73, 79), (11, 61, 68)]),
+                                n("The people of Lut", "قوم لوط",
+                                  "Sent Lut, in the time of Ibrahim; they persisted in a thing no "
+                                  "people before them had done, and the cities were overturned.",
+                                  q=[(7, 80, 84), (11, 77, 83)]),
                                 n("Madyan and al-Ayka — Shu‘ayb", "مدين وأصحاب الأيكة",
                                   "Warned against false measure; the Companions of the Thicket were "
                                   "named alongside them.",
                                   q=[(7, 85, 93), (26, 176, 191)]),
-                                n("The people of Lut", "قوم لوط",
-                                  "Sent Lut; they persisted in a thing no people before them had "
-                                  "done, and the cities were overturned.",
-                                  q=[(7, 80, 84), (11, 77, 83)]),
                                 n("Saba’ — Sheba", "سبأ",
                                   "Given gardens and a sign; they turned aside and the flood of "
                                   "al-‘Arim carried them away.",
                                   q=[(34, 15, 19), (27, 22, 44)]),
                                 n("Ashab al-Rass, Qawm Tubba‘", "أصحاب الرس وقوم تُبَّع",
-                                  "Peoples mentioned briefly among those destroyed.",
+                                  "Peoples mentioned briefly among those destroyed; their place in "
+                                  "time is not specified in the texts.",
                                   q=[(25, 38, 38), (44, 37, 37)]),
                             ]),
                           n("Line of Ibrahim", "ذرية إبراهيم",
@@ -375,7 +349,7 @@ TREE = n(
                                              "every thousand, nine hundred and ninety-nine.")]),
                 ]),
           ]),
-        n("VII · Animals", "الدواب",
+        n("VI · Animals", "الدواب",
           "Every beast and bird forms nations like mankind, and each glorifies Allah in its own "
           "way.",
           q=[(6, 38, 38), (24, 41, 41), (17, 44, 44)],
@@ -415,7 +389,7 @@ TREE = n(
                 q=[(27, 82, 82)],
                 h=[H("Muslim", 2901), H("Muslim", 7286)]),
           ]),
-        n("VIII · Plants and Provision", "النبات والرزق",
+        n("VII · Plants and Provision", "النبات والرزق",
           "Gardens, grains, olives, dates and grapes sent down by water.",
           q=[(6, 99, 99), (16, 10, 11), (80, 24, 32)],
           children=[
@@ -436,11 +410,42 @@ TREE = n(
                 "The tree that grows in the root of the Fire.",
                 q=[(37, 62, 66), (44, 43, 46)]),
           ]),
+        n("VIII · The Unseen Realms", "عالم الغيب",
+          "Known only through revelation; nothing is said of them beyond the texts.",
+          children=[
+              n("Bayt al-Ma‘mur", "البيت المعمور",
+                "The frequented house above the seventh heaven; seventy thousand angels enter it "
+                "each day and never return.",
+                q=[(52, 4, 4)], h=[H("Bukhari", 3207), H("Muslim", 162)]),
+              n("Sidrat al-Muntaha", "سدرة المنتهى",
+                "The lote tree at the utmost boundary, where the revelation of the Prophet ﷺ "
+                "reached its limit.",
+                q=[(53, 14, 16)], h=[H("Muslim", 162)]),
+              n("Jannah — Paradise", "الجنة",
+                "Already created and prepared for the God-fearing.",
+                q=[(3, 133, 133), (55, 46, 46)], h=[H("Bukhari", 2790)],
+                children=[
+                    n("Its people, and the Hur al-‘Ayn", "أهلها والحور العين",
+                      "Believers among mankind and jinn; and the pure companions prepared within.",
+                      q=[(55, 72, 72), (56, 22, 23), (55, 56, 56)]),
+                ]),
+              n("Jahannam — Hellfire", "جهنم",
+                "Already created and prepared for the disbelievers. Its fire is far hotter than "
+                "worldly fire.",
+                q=[(3, 131, 131), (74, 30, 30)],
+                h=[H("Bukhari", 3265,
+                     "Your ordinary fire is one of seventy parts of the Fire of Hell."),
+                   H("Muslim", 2843)]),
+              n("Barzakh", "البرزخ",
+                "The barrier between death and the resurrection.",
+                q=[(23, 100, 100)]),
+          ]),
         n("IX · Created in Pairs", "الأزواج",
           "Everything was created in pairs, so that people may reflect.",
           q=[(51, 49, 49), (36, 36, 36), (13, 3, 3)]),
     ],
 )
+
 
 # ---------------------------------------------------------------- validation
 def load_quran():
@@ -1340,10 +1345,12 @@ function renderPanel(n) {
   </div>`;
   h += `<div class="sect-h">Method</div>
     <p class="p-note" style="font-size:11.5px;color:#8a8778;line-height:1.75">
-    Hadith numbers follow the standard printed numbering (Bukhārī — Fatḥ al-Bārī; Muslim — ʿAbd al-Bāqī;
-    Abū Dāwūd; Tirmidhī; Musnad Aḥmad). Editions differ by a few numbers — check your own copy.
-    Where scholars differ on a point or a grading, the node says so. Nothing is added beyond what the
-    texts state: the unseen is known only through revelation.</p>`;
+    Order: chronological where the Qur’an and authentic hadith state a sequence; grouped by kind
+    where timing is not revealed. Hadith numbers follow the standard printed numbering
+    (Bukhārī — Fatḥ al-Bārī; Muslim — ʿAbd al-Bāqī; Abū Dāwūd; Tirmidhī; Musnad Aḥmad).
+    Editions differ by a few numbers — check your own copy. Where scholars differ on a point or a
+    grading, the node says so. Nothing is added beyond what the texts state: the unseen is known
+    only through revelation.</p>`;
 
   const body = $('#pbody');
   body.innerHTML = h;
