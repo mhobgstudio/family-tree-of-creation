@@ -26,7 +26,7 @@ SHORT = {
     "By movement: crawlers, two-legged, four-legged": "By movement",
     "Isma‘il → the Arabs → Muhammad ﷺ": "Isma‘il → Muhammad ﷺ",
     "Ishaq → Ya‘qub → the Twelve Tribes": "Ishaq → Ya‘qub → Tribes",
-    "Descendants of Adam in the narratives": "Other descendants",
+    "Other descendants named in the narratives": "Other descendants",
     "Madyan and al-Ayka — Shu‘ayb": "Madyan — Shu‘ayb",
     "Ashab al-Rass, Qawm Tubba‘": "ar-Rass, Tubba‘",
     "Iblis's offspring and allies": "Iblis's offspring",
@@ -207,10 +207,12 @@ TREE = n(
                     n("Iblis", "إبليس",
                       "Was of the jinn, not an angel. He refused to prostrate to Adam out of pride "
                       "and was granted respite until the Day of Judgment.",
-                      q=[(18, 50, 50), (2, 34, 34), (7, 12, 15), (15, 31, 35)]),
-                    n("Iblis's offspring and allies", "ذرية إبليس وأعوانه",
-                      "He has offspring and hosts who take him as a patron.",
-                      q=[(18, 50, 50), (7, 27, 27)]),
+                      q=[(18, 50, 50), (2, 34, 34), (7, 12, 15), (15, 31, 35)],
+                      children=[
+                          n("Iblis's offspring and allies", "ذرية إبليس وأعوانه",
+                            "He has offspring and hosts who take him as a patron.",
+                            q=[(18, 50, 50), (7, 27, 27)]),
+                      ]),
                     n("The ‘Ifrit", "العفريت",
                       "A mighty jinn who offered to bring the throne of Saba'; another tried to "
                       "disrupt the Prophet's prayer.",
@@ -260,27 +262,32 @@ TREE = n(
                       h=[H("Bukhari", 3331, "Treat women kindly, for a woman is created from a "
                                              "rib, and the most curved portion of the rib is its "
                                              "upper portion.")]),
-                    n("‘Isa, created without a father", "عيسى",
-                      "Like Adam, created by the command “Be”.",
-                      q=[(3, 59, 59), (19, 20, 21)]),
+                    n("The two sons of Adam", "هابيل وقابيل",
+                      "The first murder, and the first burial taught by a crow.",
+                      q=[(5, 27, 31)]),
                     n("Prophets and Messengers", "الأنبياء والرسل",
                       "124,000 prophets, among them 313 messengers, according to a narration of "
                       "Abu Dharr whose grading scholars differ on. The Qur'an names twenty-five.",
                       q=[(40, 78, 78)],
                       h=[H("Ahmad", 21546), H("Ibn Hibban", 361)],
                       children=[
-                          n("Idris and Nuh", "إدريس ونوح",
-                            "Nuh preached to his people for a thousand years less fifty; the flood "
+                          n("Idris", "إدريس",
+                            "A prophet mentioned in the Qur'an; raised to a high station.",
+                            q=[(19, 56, 57), (21, 85, 85)]),
+                          n("Nuh", "نوح",
+                            "Preached to his people for a thousand years less fifty; the flood "
                             "came and his line continued through the survivors.",
-                            q=[(71, 1, 28), (11, 25, 48), (37, 75, 77), (19, 56, 57)]),
-                          n("The sons of Nuh", "بنو نوح",
-                            "The Qur'an says his descendants alone were made to remain. A narration "
-                            "assigns three branches to Shem, Ham and Japheth, but its grading is "
-                            "disputed and it is not relied on here.",
-                            q=[(37, 77, 77)],
-                            h=[H("Tirmidhi", 3231, "Sam was the father of the Arabs, Ham the father "
-                                                    "of the Ethiopians, and Yafith the father of "
-                                                    "the Romans.")]),
+                            q=[(71, 1, 28), (11, 25, 48), (37, 75, 77)],
+                            children=[
+                                n("The sons of Nuh", "بنو نوح",
+                                  "The Qur'an says his descendants alone were made to remain. A "
+                                  "narration assigns three branches to Shem, Ham and Japheth, but "
+                                  "its grading is disputed and it is not relied on here.",
+                                  q=[(37, 77, 77)],
+                                  h=[H("Tirmidhi", 3231,
+                                       "Sam was the father of the Arabs, Ham the father of the "
+                                       "Ethiopians, and Yafith the father of the Romans.")]),
+                            ]),
                           n("Peoples sent prophets", "أقوام أُرسل إليهم",
                             "Nations named in the Qur'an, each with its messenger and its end. "
                             "Ordered by the narrative sequence where it is clear; relative timing "
@@ -324,29 +331,34 @@ TREE = n(
                                 n("Ishaq → Ya‘qub → the Twelve Tribes", "إسحاق → يعقوب → الأسباط",
                                   "Banu Isra'il; among their prophets were Yusuf, Musa, Harun, "
                                   "Dawud, Sulayman, Zakariyya, Yahya and ‘Isa.",
-                                  q=[(2, 136, 136), (7, 160, 160), (12, 6, 6), (19, 49, 58)]),
+                                  q=[(2, 136, 136), (7, 160, 160), (12, 6, 6), (19, 49, 58)],
+                                  children=[
+                                      n("‘Isa, son of Maryam", "عيسى ابن مريم",
+                                        "A prophet of Banu Isra'il, a descendant of Adam through "
+                                        "Ibrahim and Ishaq; created without a father — like Adam, "
+                                        "by the command “Be”.",
+                                        q=[(3, 59, 59), (19, 20, 21)]),
+                                  ]),
                             ]),
                       ]),
-                ]),
-              n("Descendants of Adam in the narratives", "من ذرية آدم في القصص",
-                "Individuals and groups named in the Qur'an without a full genealogy.",
-                children=[
-                    n("The two sons of Adam", "هابيل وقابيل",
-                      "The first murder, and the first burial taught by a crow.",
-                      q=[(5, 27, 31)]),
-                    n("Ahl al-Kahf", "أهل الكهف",
-                      "The youths who slept in the cave; their number is left to Allah.",
-                      q=[(18, 9, 26)]),
-                    n("Dhul-Qarnayn", "ذو القرنين",
-                      "A righteous king given power on earth; he built the barrier.",
-                      q=[(18, 83, 98)]),
-                    n("Ya’juj and Ma’juj", "يأجوج ومأجوج",
-                      "Nations from Adam's offspring, behind the barrier until their release near "
-                      "the end of time.",
-                      q=[(18, 94, 99), (21, 96, 96)],
-                      h=[H("Bukhari", 3348, "Allah will say: O Adam… bring out the people of the "
-                                             "Fire. He will say: How many? It will be said: Out of "
-                                             "every thousand, nine hundred and ninety-nine.")]),
+                    n("Other descendants named in the narratives", "ذرية آدم في القصص",
+                      "Individuals and groups named in the Qur'an without a full genealogy; all "
+                      "are descendants of Adam.",
+                      children=[
+                        n("Ahl al-Kahf", "أهل الكهف",
+                          "The youths who slept in the cave; their number is left to Allah.",
+                          q=[(18, 9, 26)]),
+                        n("Dhul-Qarnayn", "ذو القرنين",
+                          "A righteous king given power on earth; he built the barrier.",
+                          q=[(18, 83, 98)]),
+                        n("Ya’juj and Ma’juj", "يأجوج ومأجوج",
+                          "Nations from Adam's offspring, behind the barrier until their release near "
+                          "the end of time.",
+                          q=[(18, 94, 99), (21, 96, 96)],
+                          h=[H("Bukhari", 3348, "Allah will say: O Adam… bring out the people of the "
+                                                 "Fire. He will say: How many? It will be said: Out of "
+                                                 "every thousand, nine hundred and ninety-nine.")]),
+                      ]),
                 ]),
           ]),
         n("VI · Animals", "الدواب",
