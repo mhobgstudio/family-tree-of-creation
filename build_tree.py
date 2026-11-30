@@ -61,6 +61,7 @@ TREE = n(
           "The great realities that precede the visible cosmos. The texts do not give a single "
           "settled order among them; where scholars differ, the node says so.",
           q=[(11, 7, 7)],
+          layer=1,
           children=[
               n("The Water and the Throne upon it", "الماء والعرش",
                 "The Throne was upon the water before the heavens and the earth were created.",
@@ -95,6 +96,7 @@ TREE = n(
           "The heavens and the earth were created in six days (periods), and the Throne was upon "
           "the water.",
           q=[(7, 54, 54), (11, 7, 7), (25, 59, 59), (57, 4, 4)],
+          layer=2,
           children=[
               n("Seven Heavens", "السماوات السبع",
                 "Layered, each with its own decreed order.",
@@ -125,6 +127,7 @@ TREE = n(
           q=[(66, 6, 6), (21, 19, 20), (43, 19, 19), (53, 27, 27)],
           h=[H("Muslim", 2996, "The angels were created from light, and the jinn from a smokeless "
                                 "flame of fire.")],
+          layer=3,
           children=[
               n("Winged angels", "أولو الأجنحة",
                 "Some have two, three or four wings, or more; Jibril was seen with six hundred.",
@@ -193,6 +196,7 @@ TREE = n(
           "disbelievers, as with humans.",
           q=[(15, 27, 27), (55, 15, 15), (51, 56, 56)],
           h=[H("Muslim", 2996)],
+          layer=3,
           children=[
               n("Believing Jinn", "الجن المسلمون",
                 "Some listened to the Qur'an and returned to warn their people.",
@@ -244,11 +248,13 @@ TREE = n(
           q=[(4, 1, 1), (49, 13, 13), (23, 12, 14)],
           h=[H("Bukhari", 3208, "The creation of each of you is gathered in his mother's womb — "
                                  "forty days a drop, then a clot, then a lump of flesh.")],
+          layer=4,
           children=[
               n("Adam", "آدم",
                 "Created directly from clay, the breath of the spirit blown into him, and the "
                 "angels prostrated. His height was sixty cubits.",
                 q=[(15, 26, 29), (32, 7, 9), (38, 71, 72)],
+                layer=4,
                 h=[H("Bukhari", 3326, "Allah created Adam, making him sixty cubits tall."),
                    H("Abu Dawud", 4693, "Allah created Adam from a handful which He took from the "
                                         "whole earth; so the children of Adam are in accordance "
@@ -259,25 +265,30 @@ TREE = n(
                       "Created from Adam's soul; the hadith likens woman to a rib — an image of "
                       "care, not of deficiency.",
                       q=[(4, 1, 1), (7, 189, 189)],
+                      layer=4,
                       h=[H("Bukhari", 3331, "Treat women kindly, for a woman is created from a "
                                              "rib, and the most curved portion of the rib is its "
                                              "upper portion.")]),
                     n("The two sons of Adam", "هابيل وقابيل",
                       "The first murder, and the first burial taught by a crow.",
-                      q=[(5, 27, 31)]),
+                      q=[(5, 27, 31)],
+                      layer=4),
                     n("Prophets and Messengers", "الأنبياء والرسل",
                       "124,000 prophets, among them 313 messengers, according to a narration of "
                       "Abu Dharr whose grading scholars differ on. The Qur'an names twenty-five.",
                       q=[(40, 78, 78)],
+                      layer=5,
                       h=[H("Ahmad", 21546), H("Ibn Hibban", 361)],
                       children=[
                           n("Idris", "إدريس",
                             "A prophet mentioned in the Qur'an; raised to a high station.",
-                            q=[(19, 56, 57), (21, 85, 85)]),
+                            q=[(19, 56, 57), (21, 85, 85)],
+                            layer=5),
                           n("Nuh", "نوح",
                             "Preached to his people for a thousand years less fifty; the flood "
                             "came and his line continued through the survivors.",
                             q=[(71, 1, 28), (11, 25, 48), (37, 75, 77)],
+                            layer=5,
                             children=[
                                 n("The sons of Nuh", "بنو نوح",
                                   "The Qur'an says his descendants alone were made to remain. A "
@@ -292,6 +303,7 @@ TREE = n(
                             "Nations named in the Qur'an, each with its messenger and its end. "
                             "Ordered by the narrative sequence where it is clear; relative timing "
                             "of some peoples is not specified.",
+                            layer=5,
                             children=[
                                 n("‘Ad — Hud", "عاد",
                                   "A people of great stature who rejected their messenger; destroyed "
@@ -321,17 +333,20 @@ TREE = n(
                             "The Friend of Allah; both Isma‘il and Ishaq descend from him, and "
                             "through them the prophets of two lines.",
                             q=[(2, 124, 135), (14, 35, 41), (37, 100, 113)],
+                            layer=6,
                             children=[
                                 n("Isma‘il → the Arabs → Muhammad ﷺ", "إسماعيل → العرب → محمد ﷺ",
                                   "Allah chose Kinana from the sons of Isma‘il, Quraysh from Kinana, "
                                   "Banu Hashim from Quraysh, and then the Prophet ﷺ.",
                                   q=[(2, 127, 129), (14, 37, 37)],
                                   h=[H("Muslim", 2276, "Allah chose Kinana from the sons of "
-                                                        "Isma‘il, and chose Quraysh from Kinana.")]),
+                                                        "Isma‘il, and chose Quraysh from Kinana.")],
+                                  layer=6),
                                 n("Ishaq → Ya‘qub → the Twelve Tribes", "إسحاق → يعقوب → الأسباط",
                                   "Banu Isra'il; among their prophets were Yusuf, Musa, Harun, "
                                   "Dawud, Sulayman, Zakariyya, Yahya and ‘Isa.",
                                   q=[(2, 136, 136), (7, 160, 160), (12, 6, 6), (19, 49, 58)],
+                                  layer=6,
                                   children=[
                                       n("‘Isa, son of Maryam", "عيسى ابن مريم",
                                         "A prophet of Banu Isra'il, a descendant of Adam through "
@@ -344,6 +359,7 @@ TREE = n(
                     n("Other descendants named in the narratives", "ذرية آدم في القصص",
                       "Individuals and groups named in the Qur'an without a full genealogy; all "
                       "are descendants of Adam.",
+                      layer=5,
                       children=[
                         n("Ahl al-Kahf", "أهل الكهف",
                           "The youths who slept in the cave; their number is left to Allah.",
@@ -365,6 +381,7 @@ TREE = n(
           "Every beast and bird forms nations like mankind, and each glorifies Allah in its own "
           "way.",
           q=[(6, 38, 38), (24, 41, 41), (17, 44, 44)],
+          layer=2,
           children=[
               n("By movement: crawlers, two-legged, four-legged", "أصناف الحركة",
                 "Allah's own classification in the Qur'an.",
@@ -404,6 +421,7 @@ TREE = n(
         n("VII · Plants and Provision", "النبات والرزق",
           "Gardens, grains, olives, dates and grapes sent down by water.",
           q=[(6, 99, 99), (16, 10, 11), (80, 24, 32)],
+          layer=2,
           children=[
               n("The date palm", "النخلة",
                 "The Prophet ﷺ likened the believer to a tree whose leaf never falls; the narrator "
@@ -424,6 +442,7 @@ TREE = n(
           ]),
         n("VIII · The Unseen Realms", "عالم الغيب",
           "Known only through revelation; nothing is said of them beyond the texts.",
+          layer=7,
           children=[
               n("Bayt al-Ma‘mur", "البيت المعمور",
                 "The frequented house above the seventh heaven; seventy thousand angels enter it "
@@ -454,7 +473,8 @@ TREE = n(
           ]),
         n("IX · Created in Pairs", "الأزواج",
           "Everything was created in pairs, so that people may reflect.",
-          q=[(51, 49, 49), (36, 36, 36), (13, 3, 3)]),
+          q=[(51, 49, 49), (36, 36, 36), (13, 3, 3)],
+          layer=2),
     ],
 )
 
@@ -514,6 +534,18 @@ def assign_branches(node, branch_idx=-1, depth=0):
         assign_branches(c, i if depth == 0 else branch_idx, depth + 1)
 
 
+def assign_layers(node, inherited):
+    # explicit layer wins; else advance by 1 from parent, capped
+    layer = node.get("layer")
+    if layer is None:
+        layer = inherited
+    if layer is not None:
+        layer = min(layer, 8)
+    node["_layer"] = layer
+    for c in node["children"]:
+        assign_layers(c, (layer + 1) if layer is not None else None)
+
+
 def reindex(node, counter, path):
     node["_id"] = counter[0]
     counter[0] += 1
@@ -535,6 +567,7 @@ def main():
     counter = [0]
     reindex(TREE, counter, [])
     assign_branches(TREE)
+    assign_layers(TREE, 0)
 
     total = counter[0]
     verses = 0
@@ -1001,7 +1034,18 @@ DATA.branch = -1;
 const colorOf = n => n.branch >= 0 ? BRANCH[n.branch] : BRANCH[0];
 
 /* ---------------------------------------------------------------- layout */
-const RING = 168;
+const RING = 148;
+const ERAS = [
+  {id:0, label:""},
+  {id:1, label:"Before heavens & earth"},
+  {id:2, label:"Heavens & earth / earthly life"},
+  {id:3, label:"Before mankind"},
+  {id:4, label:"Adam & early mankind"},
+  {id:5, label:"Prophets & nations"},
+  {id:6, label:"Ibrahimic line to Muhammad ﷺ"},
+  {id:7, label:"The Unseen & the Hour"},
+  {id:8, label:"Later / unfolding"},
+];
 let focus = DATA;
 let visible = [];
 
@@ -1013,8 +1057,9 @@ function layout(root) {
 
   (function place(node, a0, a1, d) {
     const a = (a0 + a1) / 2;
-    const r = d * RING;
-    node._a = a; node._r = r;
+    const L = (node._layer != null ? node._layer : (node.layer != null ? node.layer : d));
+    const r = L * RING;
+    node._a = a; node._r = r; node._L = L;
     node._x = Math.cos(a) * r;
     node._y = Math.sin(a) * r;
     out.push(node);
@@ -1051,6 +1096,13 @@ function applyView() {
     }
     if (r.hit) r.hit.setAttribute('r', (11*inv).toFixed(2));
   }
+  world.querySelectorAll('.era-lbl').forEach(t => {
+    const d = +t.dataset.ring;
+    const y = -(d * RING) - 8;
+    const s = inv;
+    t.setAttribute('y', y);
+    t.setAttribute('transform', `translate(0,${y}) scale(${s}) translate(0,${-y})`);
+  });
   scheduleDeclutter();
 }
 let dcT;
@@ -1120,17 +1172,32 @@ function render() {
       <stop offset="45%" stop-color="#c9a253" stop-opacity=".05"/>
       <stop offset="1" stop-color="#c9a253" stop-opacity="0"/></radialGradient>`;
   world.appendChild(defs);
+  const maxL = visible.reduce((m,n) => Math.max(m, n._L || 0), 0);
   const core = document.createElementNS(ns,'circle');
-  core.setAttribute('r', 560); core.setAttribute('fill','url(#coreGlow)');
+  core.setAttribute('r', Math.max(560, maxL*RING*0.55)); core.setAttribute('fill','url(#coreGlow)');
   world.appendChild(core);
 
   const gRings = document.createElementNS(ns,'g');
-  const maxD = visible.reduce((m,n) => Math.max(m, n.depth), 0);
-  for (let d = 1; d <= maxD; d++) {
+  for (let d = 1; d <= maxL; d++) {
     const c = document.createElementNS('http://www.w3.org/2000/svg','circle');
     c.setAttribute('r', d * RING);
-    c.setAttribute('class', 'ring' + (d === 1 ? ' major' : ''));
+    c.setAttribute('class', 'ring' + (d <= 2 ? ' major' : ''));
     gRings.appendChild(c);
+    const era = ERAS.find(e => e.id === d);
+    if (era && era.label) {
+      const t = document.createElementNS(ns,'text');
+      t.setAttribute('x', 0);
+      t.setAttribute('y', -(d * RING) - 8);
+      t.setAttribute('text-anchor', 'middle');
+      t.setAttribute('fill', 'rgba(201,162,83,.42)');
+      t.setAttribute('font-size', '8.5');
+      t.setAttribute('font-family', 'Inter, sans-serif');
+      t.setAttribute('letter-spacing', '0.18em');
+      t.setAttribute('class', 'era-lbl');
+      t.dataset.ring = d;
+      t.textContent = era.label.toUpperCase();
+      gRings.appendChild(t);
+    }
   }
   world.appendChild(gRings);
 
@@ -1641,7 +1708,8 @@ function boot() {
 
   const m = $('#method');
   m.innerHTML = `<b>${META.nodes}</b> nodes · <b>${META.verses}</b> āyāt verified ·
-    <b>${META.hadith}</b> hadith citations<br>Qur’anic text from a local corpus; hadith
+    <b>${META.hadith}</b> hadith citations<br>Concentric rings mark chronological eras
+    where the texts state a sequence.<br>Qur’anic text from a local corpus; hadith
     numbering per the standard printed editions.`;
 
   if (location.hash) {
