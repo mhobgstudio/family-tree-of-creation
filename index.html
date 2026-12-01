@@ -1112,30 +1112,21 @@ function startSpiral() {
   if (reduced) return;
   const order = chronoOrder();
   if (!order.length) return;
-  const trail = 6;
-  const cycle = 1200;        // heartbeat period (ms)
-  const stepMs = 55;         // fast advance per node during pulse
+  const cycle = 1400; // heartbeat period (ms)
+  const sweep = 520;  // fast full-circle sweep duration (ms)
   let t0 = performance.now();
-  let steps = 0;             // total nodes advanced
 
   function beat(now) {
     const t = (now - t0) % cycle;
-    // lub-dub: two quick pulses, then rest
-    const p1 = t < 120 ? Math.sin((t / 120) * Math.PI) : 0;
-    const p2 = (t >= 180 && t < 320) ? Math.sin(((t - 180) / 140) * Math.PI) * 0.75 : 0;
+    const p1 = t < 130 ? Math.sin((t / 130) * Math.PI) : 0;
+    const p2 = (t >= 180 && t < 340) ? Math.sin(((t - 180) / 160) * Math.PI) * 0.72 : 0;
     return Math.max(p1, p2); // 0..1
   }
 
-  let last = performance.now();
   function frame(now) {
-    if (!spiralOn) { spiralRAF = requestAnimationFrame(frame); last = now; return; }
-    const dt = now - last; last = now;
+    if (!spiralOn) { spiralRAF = requestAnimationFrame(frame); return; }
+    const t = (now - t0) % cycle;
     const b = beat(now);
-    // advance fast during pulse, pause during rest
-    if (b > 0.05) steps += (dt / stepMs) * (0.4 + b * 1.6);
-
-    const idx = Math.floor(steps) % order.length;
-    const pLoop = (idx / order.length); // 0..1 over spiral
 
     world.querySelectorAll('.node.lit').forEach(g => {
       g.classList.remove('lit');
@@ -1143,17 +1134,22 @@ function startSpiral() {
       if (h) h.remove();
     });
 
-    for (let k = 0; k < trail; k++) {
-      const i = (idx - k + order.length) % order.length;
+    // full spiral sweep happens once per heartbeat cycle
+    const sweepP = clamp(t / sweep, 0, 1);
+    const activeCount = Math.floor(sweepP * order.length);
+
+    for (let i = 0; i < activeCount; i++) {
       const n = order[i];
       const g = world.querySelector(`.node[data-uid="${n.uid}"]`);
       if (!g) continue;
       g.classList.add('lit');
-      const fade = 1 - k / trail;
-      const pulse = 0.25 + b * 0.75; // heartbeat intensity
-      const hue = (pLoop * 360 + (n._L || 0) * 42 + k * 8) % 360;
-      const col = `hsla(${hue.toFixed(0)},58%,62%,${(0.10*fade*pulse).toFixed(3)})`;
-      const stroke = `hsla(${hue.toFixed(0)},70%,74%,${(0.80*fade*pulse).toFixed(3)})`;
+      const dist = activeCount - 1 - i;
+      const fade = dist < 12 ? 1 - dist / 12 : 0.25; // bright head, glowing tail
+      const pulse = b > 0.01 ? (0.15 + b * 0.85) : Math.max(0, 1 - (t - sweep) / 180);
+      if (pulse <= 0) continue;
+      const hue = ((i / order.length) * 360 + (n._L || 0) * 28) % 360;
+      const col = `hsla(${hue.toFixed(0)},60%,62%,${(0.11*fade*pulse).toFixed(3)})`;
+      const stroke = `hsla(${hue.toFixed(0)},72%,74%,${(0.85*fade*pulse).toFixed(3)})`;
       let halo = g.querySelector('.spiral-halo');
       if (!halo) {
         halo = document.createElementNS('http://www.w3.org/2000/svg','circle');
@@ -1163,10 +1159,10 @@ function startSpiral() {
       }
       const bub = g.querySelector('.bubble');
       const baseR = bub ? (+bub.getAttribute('r') || 7) : (n.depth === 0 ? 22 : 7);
-      halo.setAttribute('r', (baseR * (1.8 + 1.2*fade*pulse)).toFixed(1));
+      halo.setAttribute('r', (baseR * (1.9 + 1.3*fade*pulse)).toFixed(1));
       halo.setAttribute('fill', col);
       halo.setAttribute('stroke', stroke);
-      halo.setAttribute('stroke-width', (1.4*fade*pulse).toFixed(2));
+      halo.setAttribute('stroke-width', (1.5*fade*pulse).toFixed(2));
     }
     spiralRAF = requestAnimationFrame(frame);
   }
