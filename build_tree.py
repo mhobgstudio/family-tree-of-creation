@@ -1708,57 +1708,71 @@ function startSpiral() {
   if (reduced) return;
   const order = chronoOrder();
   if (!order.length) return;
-  const cycle = 1400; // heartbeat period (ms)
-  const sweep = 520;  // fast full-circle sweep duration (ms)
+  const cycle = 3600; // heartbeat period (ms)
+  const sweep = 600;  // fast full-circle sweep (ms)
+  const decay = 0.00055; // per ms, slow glow down
+  const glow = new Float32Array(order.length);
   let t0 = performance.now();
+  let last = performance.now();
 
   function beat(now) {
     const t = (now - t0) % cycle;
-    const p1 = t < 130 ? Math.sin((t / 130) * Math.PI) : 0;
-    const p2 = (t >= 180 && t < 340) ? Math.sin(((t - 180) / 160) * Math.PI) * 0.72 : 0;
-    return Math.max(p1, p2); // 0..1
+    const p1 = t < 140 ? Math.sin((t / 140) * Math.PI) : 0;
+    const p2 = (t >= 190 && t < 360) ? Math.sin(((t - 190) / 170) * Math.PI) * 0.7 : 0;
+    return Math.max(p1, p2);
   }
 
   function frame(now) {
-    if (!spiralOn) { spiralRAF = requestAnimationFrame(frame); return; }
+    if (!spiralOn) { spiralRAF = requestAnimationFrame(frame); last = now; return; }
+    const dt = Math.min(now - last, 60); last = now;
     const t = (now - t0) % cycle;
     const b = beat(now);
 
-    world.querySelectorAll('.node.lit').forEach(g => {
-      g.classList.remove('lit');
-      const h = g.querySelector('.spiral-halo');
-      if (h) h.remove();
-    });
+    // decay all glows slowly
+    for (let i = 0; i < glow.length; i++) {
+      if (glow[i] > 0) glow[i] = Math.max(0, glow[i] - decay * dt);
+    }
 
-    // full spiral sweep happens once per heartbeat cycle
+    // heartbeat sweep bumps nodes to full brightness
     const sweepP = clamp(t / sweep, 0, 1);
     const activeCount = Math.floor(sweepP * order.length);
+    if (t <= sweep) {
+      for (let i = 0; i < activeCount; i++) {
+        const bump = 0.55 + b * 0.45;
+        if (bump > glow[i]) glow[i] = bump;
+      }
+    }
 
-    for (let i = 0; i < activeCount; i++) {
+    // render halos for any node with visible glow
+    for (let i = 0; i < order.length; i++) {
       const n = order[i];
       const g = world.querySelector(`.node[data-uid="${n.uid}"]`);
       if (!g) continue;
-      g.classList.add('lit');
-      const dist = activeCount - 1 - i;
-      const fade = dist < 12 ? 1 - dist / 12 : 0.25; // bright head, glowing tail
-      const pulse = b > 0.01 ? (0.15 + b * 0.85) : Math.max(0, 1 - (t - sweep) / 180);
-      if (pulse <= 0) continue;
-      const hue = ((i / order.length) * 360 + (n._L || 0) * 28) % 360;
-      const col = `hsla(${hue.toFixed(0)},60%,62%,${(0.11*fade*pulse).toFixed(3)})`;
-      const stroke = `hsla(${hue.toFixed(0)},72%,74%,${(0.85*fade*pulse).toFixed(3)})`;
       let halo = g.querySelector('.spiral-halo');
+      const v = glow[i];
+      if (v <= 0.01) {
+        if (halo) halo.remove();
+        g.classList.remove('lit');
+        continue;
+      }
+      g.classList.add('lit');
       if (!halo) {
         halo = document.createElementNS('http://www.w3.org/2000/svg','circle');
         halo.setAttribute('class','spiral-halo');
         halo.style.pointerEvents = 'none';
         g.insertBefore(halo, g.firstChild);
       }
+      const head = (i === activeCount - 1 && b > 0.05) ? 1 : 0;
+      const pulse = v * (0.85 + head * 0.15);
+      const hue = ((i / order.length) * 360 + (n._L || 0) * 28) % 360;
+      const col = `hsla(${hue.toFixed(0)},58%,62%,${(0.09*pulse).toFixed(3)})`;
+      const stroke = `hsla(${hue.toFixed(0)},70%,74%,${(0.55*pulse).toFixed(3)})`;
       const bub = g.querySelector('.bubble');
       const baseR = bub ? (+bub.getAttribute('r') || 7) : (n.depth === 0 ? 22 : 7);
-      halo.setAttribute('r', (baseR * (1.9 + 1.3*fade*pulse)).toFixed(1));
+      halo.setAttribute('r', (baseR * (1.7 + 0.9*pulse)).toFixed(1));
       halo.setAttribute('fill', col);
       halo.setAttribute('stroke', stroke);
-      halo.setAttribute('stroke-width', (1.5*fade*pulse).toFixed(2));
+      halo.setAttribute('stroke-width', (1.1*pulse).toFixed(2));
     }
     spiralRAF = requestAnimationFrame(frame);
   }
