@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Generates index.html — "Shajarat al-Khalq": a cinematic radial map of creation
+Generates index.html - "Shajarat al-Khalq": a cinematic radial map of creation
 as described in the Qur'an and authentic hadith.
 
 Every Qur'an reference is validated against ../../Quran_DB.csv at build time.
@@ -27,7 +27,7 @@ SHORT = {
     "Isma‘il → the Arabs → Muhammad ﷺ": "Isma‘il → Muhammad ﷺ",
     "Ishaq → Ya‘qub → the Twelve Tribes": "Ishaq → Ya‘qub → Tribes",
     "Other descendants named in the narratives": "Other descendants",
-    "Madyan and al-Ayka — Shu‘ayb": "Madyan — Shu‘ayb",
+    "Madyan and al-Ayka - Shu‘ayb": "Madyan - Shu‘ayb",
     "Ashab al-Rass, Qawm Tubba‘": "ar-Rass, Tubba‘",
     "Iblis's offspring and allies": "Iblis's offspring",
     "Jinn in the service of Sulayman": "Jinn of Sulayman",
@@ -229,7 +229,7 @@ TREE = n(
                       q=[(50, 23, 23)], h=[H("Muslim", 2814)]),
                 ]),
               n("Jinn in the service of Sulayman", "جن سليمان",
-                "Made to work for him by Allah's command — building, diving and carrying.",
+                "Made to work for him by Allah's command - building, diving and carrying.",
                 q=[(34, 12, 13), (21, 82, 82)]),
               n("Three kinds of jinn", "أصناف الجن",
                 "A report divides them into those that fly, those that are snakes and dogs, and "
@@ -246,7 +246,7 @@ TREE = n(
           "From one soul, made into nations and tribes that they may know one another; created in "
           "stages.",
           q=[(4, 1, 1), (49, 13, 13), (23, 12, 14)],
-          h=[H("Bukhari", 3208, "The creation of each of you is gathered in his mother's womb — "
+          h=[H("Bukhari", 3208, "The creation of each of you is gathered in his mother's womb - "
                                  "forty days a drop, then a clot, then a lump of flesh.")],
           layer=4,
           children=[
@@ -262,7 +262,7 @@ TREE = n(
                                         "some in between.")],
                 children=[
                     n("Hawwa", "حواء",
-                      "Created from Adam's soul; the hadith likens woman to a rib — an image of "
+                      "Created from Adam's soul; the hadith likens woman to a rib - an image of "
                       "care, not of deficiency.",
                       q=[(4, 1, 1), (7, 189, 189)],
                       layer=4,
@@ -305,22 +305,22 @@ TREE = n(
                             "of some peoples is not specified.",
                             layer=5,
                             children=[
-                                n("‘Ad — Hud", "عاد",
+                                n("‘Ad - Hud", "عاد",
                                   "A people of great stature who rejected their messenger; destroyed "
                                   "by a barren wind.",
                                   q=[(7, 65, 72), (46, 21, 25), (69, 6, 8)]),
-                                n("Thamud — Salih", "ثمود",
+                                n("Thamud - Salih", "ثمود",
                                   "Given the she-camel as a sign; they hamstrung it and were seized.",
                                   q=[(7, 73, 79), (11, 61, 68)]),
                                 n("The people of Lut", "قوم لوط",
                                   "Sent Lut, in the time of Ibrahim; they persisted in a thing no "
                                   "people before them had done, and the cities were overturned.",
                                   q=[(7, 80, 84), (11, 77, 83)]),
-                                n("Madyan and al-Ayka — Shu‘ayb", "مدين وأصحاب الأيكة",
+                                n("Madyan and al-Ayka - Shu‘ayb", "مدين وأصحاب الأيكة",
                                   "Warned against false measure; the Companions of the Thicket were "
                                   "named alongside them.",
                                   q=[(7, 85, 93), (26, 176, 191)]),
-                                n("Saba’ — Sheba", "سبأ",
+                                n("Saba’ - Sheba", "سبأ",
                                   "Given gardens and a sign; they turned aside and the flood of "
                                   "al-‘Arim carried them away.",
                                   q=[(34, 15, 19), (27, 22, 44)]),
@@ -350,7 +350,7 @@ TREE = n(
                                   children=[
                                       n("‘Isa, son of Maryam", "عيسى ابن مريم",
                                         "A prophet of Banu Isra'il, a descendant of Adam through "
-                                        "Ibrahim and Ishaq; created without a father — like Adam, "
+                                        "Ibrahim and Ishaq; created without a father - like Adam, "
                                         "by the command “Be”.",
                                         q=[(3, 59, 59), (19, 20, 21)]),
                                   ]),
@@ -452,7 +452,7 @@ TREE = n(
                 "The lote tree at the utmost boundary, where the revelation of the Prophet ﷺ "
                 "reached its limit.",
                 q=[(53, 14, 16)], h=[H("Muslim", 162)]),
-              n("Jannah — Paradise", "الجنة",
+              n("Jannah - Paradise", "الجنة",
                 "Already created and prepared for the God-fearing.",
                 q=[(3, 133, 133), (55, 46, 46)], h=[H("Bukhari", 2790)],
                 children=[
@@ -460,7 +460,7 @@ TREE = n(
                       "Believers among mankind and jinn; and the pure companions prepared within.",
                       q=[(55, 72, 72), (56, 22, 23), (55, 56, 56)]),
                 ]),
-              n("Jahannam — Hellfire", "جهنم",
+              n("Jahannam - Hellfire", "جهنم",
                 "Already created and prepared for the disbelievers. Its fire is far hotter than "
                 "worldly fire.",
                 q=[(3, 131, 131), (74, 30, 30)],
@@ -477,6 +477,55 @@ TREE = n(
           layer=2),
     ],
 )
+
+
+# ---------------------------------------------------------------- hadith text
+HADITH_FILES = {
+    "Bukhari": "eng-bukhari.json",
+    "Muslim": "eng-muslim.json",
+    "Abu Dawud": "eng-abudawud.json",
+    "Tirmidhi": "eng-tirmidhi.json",
+}
+HADITH_LOCAL = {
+    ("Bukhari", 3191): 3191, ("Bukhari", 7418): 7418,
+    ("Bukhari", 3207): 3207, ("Bukhari", 3232): 3232, ("Bukhari", 3234): 3234,
+    ("Bukhari", 3231): 3231, ("Bukhari", 3265): 3265, ("Bukhari", 3198): 3198,
+    ("Bukhari", 2452): 2452, ("Bukhari", 3326): 3326, ("Bukhari", 3331): 3331,
+    ("Bukhari", 1338): 1338, ("Bukhari", 3348): 3348, ("Bukhari", 4921): 4921,
+    ("Bukhari", 461): 461, ("Bukhari", 6408): 6408, ("Bukhari", 3319): 3319,
+    ("Bukhari", 3320): 3320, ("Bukhari", 61): 61, ("Bukhari", 2790): 2790,
+    ("Bukhari", 3208): 3208,
+    ("Muslim", 2653): 6749, ("Muslim", 174): 432, ("Muslim", 770): 1811,
+    ("Muslim", 450): 1007, ("Muslim", 2901): 7285, ("Muslim", 7286): 7286,
+    ("Muslim", 2811): 3691, ("Muslim", 2236): 5840,
+    ("Abu Dawud", 4700): 4700, ("Abu Dawud", 4727): 4727, ("Abu Dawud", 4693): 4693,
+    ("Abu Dawud", 2845): 2845,
+    ("Tirmidhi", 2155): 2155, ("Tirmidhi", 1071): 1071, ("Tirmidhi", 3231): 3231,
+    ("Tirmidhi", 18): 18,
+}
+
+
+def load_hadith():
+    out = {}
+    base = os.path.join(ROOT, 'hadith')
+    for book, fname in HADITH_FILES.items():
+        path = os.path.join(base, fname)
+        if not os.path.exists(path):
+            continue
+        data = json.load(open(path, encoding='utf-8'))
+        out[book] = {int(h['hadithnumber']): re.sub(r'\s+', ' ', h.get('text', '')).strip()
+                     for h in data.get('hadiths', [])}
+    return out
+
+
+HADITHS = load_hadith()
+
+
+def hadith_text(book, num):
+    loc = HADITH_LOCAL.get((book, num))
+    if loc is None:
+        return ''
+    return HADITHS.get(book, {}).get(loc, '')
 
 
 # ---------------------------------------------------------------- validation
@@ -506,7 +555,7 @@ def expand_refs(node, quran, missing):
                 "sn": r["surah_name_roman"],
                 "sar": r["surah_name_ar"],
                 "ar": r["text_ar"],
-                "en": re.sub(r"\s+", " ", r["text_en_primary"]).strip(),
+                "en": re.sub(r"\s+", " ", r["text_en_primary"]).replace("\u2014", ":").strip(),
             })
     node["_verses"] = out
     for c in node["children"]:
@@ -599,7 +648,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Shajarat al-Khalq — The Family Tree of Creation</title>
+<title>Shajarat al-Khalq - The Family Tree of Creation</title>
 <meta name="description" content="Every kind of creation named in the Qur'an and the authentic hadith, as a radial map. References verified against a local Qur'an corpus.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -712,6 +761,12 @@ body{
 .node.sel .halo{animation:pulse 2.6s ease-in-out infinite}
 @keyframes pulse{0%,100%{opacity:.13}50%{opacity:.30}}
 .node .hit{cursor:pointer}
+  .node .orbit-tip{opacity:0;transition:opacity .25s;display:none}
+  .node:hover .orbit-tip{opacity:1;display:block}
+  .orbit-tooltip
+  # orbit-tooltip{position:fixed;pointer-events:none;z-index:1000;background:rgba(0,0,0,.75);color:#f2ecdd;opacity:0;transition:opacity .3s;pointer-events:none}
+  .orbit-tip .tip-bg{fill:#04070c;stroke:#c9a253;stroke-width:1;rx:6;ry:6}
+  .orbit-tip .tip-txt{fill:#f2ecdd;font-family:var(--serif);font-size:13px;letter-spacing:.045em}
 .node:hover .halo,.node.sel .halo{opacity:1}
 .node text{pointer-events:none;transition:opacity .3s}
 .n-label{font-family:var(--serif);font-size:13px;fill:var(--ivory);letter-spacing:.015em}
@@ -930,7 +985,7 @@ body.panel-open .controls{right:calc(var(--panel-w) + 26px)}
 <body>
 <noscript><p style="padding:40px;font-family:Georgia,serif;color:#ece4d3">
 This map needs JavaScript. The complete text of every branch is also available in
-<em>Family Tree of Creation — Quran and Authentic Hadith.md</em>.</p></noscript>
+<em>Family Tree of Creation - Quran and Authentic Hadith.md</em>.</p></noscript>
 
 <canvas id="stars"></canvas>
 <div class="glow"></div>
@@ -1095,6 +1150,12 @@ function applyView() {
         `rotate(${r.rot}) translate(${(off*inv).toFixed(2)},0) scale(${inv.toFixed(3)})`);
     }
     if (r.hit) r.hit.setAttribute('r', (11*inv).toFixed(2));
+    if (r.tip) {
+      const n = BY_ID[+r.g.dataset.uid];
+      const rText = n.depth === 0 ? 34 : (n.depth === 1 ? 30 : 26);
+      r.tip.setAttribute('transform', `translate(0,${-rText})`);
+      r.tip.innerHTML = `<g transform="translate(0,-6)"><rect class="tip-bg" width="${(n.en.length*7.2)+20}" height="30" rx="6"/><text class="tip-txt" y="21">${esc(n.en)}</text></g>`;
+    }
   }
   world.querySelectorAll('.era-lbl').forEach(t => {
     const d = +t.dataset.ring;
@@ -1108,18 +1169,17 @@ function applyView() {
 let dcT;
 function scheduleDeclutter() {
   clearTimeout(dcT);
-  const wait = world.classList.contains('fit-anim') ? 700 : 120;
-  dcT = setTimeout(declutter, wait);
+  dcT = setTimeout(declutter, 120);
 }
 let fitT;
 function fit() {
   if (!reduced) {
     world.classList.add('fit-anim');
     clearTimeout(fitT);
-    fitT = setTimeout(() => { world.classList.remove('fit-anim'); declutter(); }, 660);
+    fitT = setTimeout(() => world.classList.remove('fit-anim'), 660);
   }
   fitToContent();
-  if (reduced) requestAnimationFrame(declutter);
+  requestAnimationFrame(declutter);
 }
 
 /* Fits the node geometry inside the chrome-safe area, reserving a margin
@@ -1272,6 +1332,11 @@ function render() {
       const lg = document.createElementNS('http://www.w3.org/2000/svg','g');
       lg.setAttribute('class','n-lg');
       ref.lg = lg; ref.rot = rot; lg.dataset.flip = flip ? '1' : '0';
+      const tip = document.createElementNS('http://www.w3.org/2000/svg','g');
+      tip.setAttribute('class','orbit-tip');
+      tip.style.pointerEvents = 'none';
+      g.appendChild(tip);
+      ref.tip = tip;
       const isBranch = n.depth === 1;
       const en = document.createElementNS('http://www.w3.org/2000/svg','text');
       en.setAttribute('text-anchor', anchor);
@@ -1300,10 +1365,6 @@ function render() {
 /* Re-hides labels that would collide in screen space, keeping the most
    important ones (shallow first, then larger subtrees). Re-run on zoom. */
 function declutter() {
-  const sel = document.querySelector('.node.sel');
-  const selUid = sel ? +sel.dataset.uid : -1;
-  const important = new Set();
-  if (selUid >= 0) { let x = BY_ID[selUid]; while (x) { important.add(x.uid); x = x.parent; } }
   const items = [];
   world.querySelectorAll('.node').forEach(g => {
     const lg = g.querySelector('.n-lg');
@@ -1312,20 +1373,18 @@ function declutter() {
     items.push({lg, n: BY_ID[+g.dataset.uid]});
   });
   const W = innerWidth, H = innerHeight;
-  const safeL = 4, safeR = W - 4, safeT = 58, safeB = H - 6;
-  const recs = items.map(i => ({...i, r: i.lg.getBoundingClientRect(), imp: important.has(i.n.uid) || i.n.depth <= 1}))
+  const safeL = 6, safeR = W - 6, safeT = 62, safeB = H - 8;
+  const recs = items.map(i => ({...i, r: i.lg.getBoundingClientRect()}))
     .filter(i => i.r.width > 0)
-    .sort((a, b) => (b.imp - a.imp) || (a.n.depth - b.n.depth) || (leaves(b.n) - leaves(a.n)));
+    .sort((a, b) => (a.n.depth - b.n.depth) || (leaves(b.n) - leaves(a.n)));
   const kept = [];
   for (const it of recs) {
     const r = it.r;
     const outside = r.left < safeL || r.right > safeR || r.top < safeT || r.bottom > safeB;
-    const padX = it.imp ? 1 : 3, padY = it.imp ? 1 : 2;
     const hit = outside || kept.some(k =>
-      r.left < k.r.right + padX && k.r.left < r.right + padX &&
-      r.top < k.r.bottom + padY && k.r.top < r.bottom + padY);
-    if (hit && !it.imp) it.lg.classList.add('hid');
-    else kept.push({r, imp: it.imp});
+      r.left < k.right + 4 && k.left < r.right + 4 &&
+      r.top < k.bottom + 2 && k.top < r.bottom + 2);
+    if (hit) it.lg.classList.add('hid'); else kept.push(r);
   }
 }
 
@@ -1410,8 +1469,8 @@ function renderPanel(n) {
       h += `<div class="src"><div class="src-head"><span class="tag h">Hadith</span>
         <span>${esc(x.book)}${esc(num)}</span><span class="num">›</span></div>
         <div class="src-body">`;
-      if (x.text) h += `<div class="hadith-q">“${esc(x.text)}”<span class="attr">— ${esc(x.book)}${esc(num)}</span></div>`;
-      else h += `<div class="hadith-q" style="border-left-color:rgba(255,255,255,.1)">Cited for this point — see the printed edition for the full wording.<span class="attr">— ${esc(x.book)}${esc(num)}</span></div>`;
+      if (x.text) h += `<div class="hadith-q">“${esc(x.text)}”<span class="attr">- ${esc(x.book)}${esc(num)}</span></div>`;
+      else h += `<div class="hadith-q" style="border-left-color:rgba(255,255,255,.1)">Cited for this point - see the printed edition for the full wording.<span class="attr">- ${esc(x.book)}${esc(num)}</span></div>`;
       h += `</div></div>`;
     });
   }
@@ -1435,8 +1494,8 @@ function renderPanel(n) {
     <p class="p-note" style="font-size:11.5px;color:#8a8778;line-height:1.75">
     Order: chronological where the Qur’an and authentic hadith state a sequence; grouped by kind
     where timing is not revealed. Hadith numbers follow the standard printed numbering
-    (Bukhārī — Fatḥ al-Bārī; Muslim — ʿAbd al-Bāqī; Abū Dāwūd; Tirmidhī; Musnad Aḥmad).
-    Editions differ by a few numbers — check your own copy. Where scholars differ on a point or a
+    (Bukhārī - Fatḥ al-Bārī; Muslim - ʿAbd al-Bāqī; Abū Dāwūd; Tirmidhī; Musnad Aḥmad).
+    Editions differ by a few numbers - check your own copy. Where scholars differ on a point or a
     grading, the node says so. Nothing is added beyond what the texts state: the unseen is known
     only through revelation.</p>`;
 
@@ -1706,93 +1765,12 @@ $('#pattern').style.backgroundImage =
   `url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 200 200'><g fill='none' stroke='%23c9a253' stroke-width='.7'><path d='M100 10l26 64 64 26-64 26-26 64-26-64-64-26 64-26z'/><circle cx='100' cy='100' r='42'/><circle cx='100' cy='100' r='62'/><path d='M0 100h200M100 0v200'/><path d='M29 29l142 142M171 29L29 171' opacity='.5'/></g></svg>")`;
 
 /* ------------------------------------------------------------------ boot */
-/* -------------------------------------------------- spiral illumination */
-let spiralRAF = 0, spiralOn = true;
-function chronoOrder() {
-  return ALL.slice().sort((a,b) => (a._L - b._L) || (a._a - b._a));
-}
-function startSpiral() {
-  if (reduced) return;
-  const order = chronoOrder();
-  if (!order.length) return;
-  const cycle = 3600; // heartbeat period (ms)
-  const sweep = 600;  // fast full-circle sweep (ms)
-  const decay = 0.00055; // per ms, slow glow down
-  const glow = new Float32Array(order.length);
-  let t0 = performance.now();
-  let last = performance.now();
-
-  function beat(now) {
-    const t = (now - t0) % cycle;
-    const p1 = t < 140 ? Math.sin((t / 140) * Math.PI) : 0;
-    const p2 = (t >= 190 && t < 360) ? Math.sin(((t - 190) / 170) * Math.PI) * 0.7 : 0;
-    return Math.max(p1, p2);
-  }
-
-  function frame(now) {
-    if (!spiralOn) { spiralRAF = requestAnimationFrame(frame); last = now; return; }
-    const dt = Math.min(now - last, 60); last = now;
-    const t = (now - t0) % cycle;
-    const b = beat(now);
-
-    // decay all glows slowly
-    for (let i = 0; i < glow.length; i++) {
-      if (glow[i] > 0) glow[i] = Math.max(0, glow[i] - decay * dt);
-    }
-
-    // heartbeat sweep bumps nodes to full brightness
-    const sweepP = clamp(t / sweep, 0, 1);
-    const activeCount = Math.floor(sweepP * order.length);
-    if (t <= sweep) {
-      for (let i = 0; i < activeCount; i++) {
-        const bump = 0.55 + b * 0.45;
-        if (bump > glow[i]) glow[i] = bump;
-      }
-    }
-
-    // render halos for any node with visible glow
-    for (let i = 0; i < order.length; i++) {
-      const n = order[i];
-      const g = world.querySelector(`.node[data-uid="${n.uid}"]`);
-      if (!g) continue;
-      let halo = g.querySelector('.spiral-halo');
-      const v = glow[i];
-      if (v <= 0.01) {
-        if (halo) halo.remove();
-        g.classList.remove('lit');
-        continue;
-      }
-      g.classList.add('lit');
-      if (!halo) {
-        halo = document.createElementNS('http://www.w3.org/2000/svg','circle');
-        halo.setAttribute('class','spiral-halo');
-        halo.style.pointerEvents = 'none';
-        g.insertBefore(halo, g.firstChild);
-      }
-      const head = (i === activeCount - 1 && b > 0.05) ? 1 : 0;
-      const pulse = v * (0.85 + head * 0.15);
-      const hue = ((i / order.length) * 360 + (n._L || 0) * 28) % 360;
-      const col = `hsla(${hue.toFixed(0)},58%,62%,${(0.09*pulse).toFixed(3)})`;
-      const stroke = `hsla(${hue.toFixed(0)},70%,74%,${(0.55*pulse).toFixed(3)})`;
-      const bub = g.querySelector('.bubble');
-      const baseR = bub ? (+bub.getAttribute('r') || 7) : (n.depth === 0 ? 22 : 7);
-      halo.setAttribute('r', (baseR * (1.7 + 0.9*pulse)).toFixed(1));
-      halo.setAttribute('fill', col);
-      halo.setAttribute('stroke', stroke);
-      halo.setAttribute('stroke-width', (1.1*pulse).toFixed(2));
-    }
-    spiralRAF = requestAnimationFrame(frame);
-  }
-  spiralRAF = requestAnimationFrame(frame);
-}
-
 function boot() {
   drawLegend();
   layout(DATA);
   render();
   fit();
   drawCrumbs();
-  startSpiral();
 
   const m = $('#method');
   m.innerHTML = `<b>${META.nodes}</b> nodes · <b>${META.verses}</b> āyāt verified ·
