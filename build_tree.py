@@ -1699,12 +1699,67 @@ $('#pattern').style.backgroundImage =
   `url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 200 200'><g fill='none' stroke='%23c9a253' stroke-width='.7'><path d='M100 10l26 64 64 26-64 26-26 64-26-64-64-26 64-26z'/><circle cx='100' cy='100' r='42'/><circle cx='100' cy='100' r='62'/><path d='M0 100h200M100 0v200'/><path d='M29 29l142 142M171 29L29 171' opacity='.5'/></g></svg>")`;
 
 /* ------------------------------------------------------------------ boot */
+/* -------------------------------------------------- spiral illumination */
+let spiralRAF = 0, spiralOn = true;
+function chronoOrder() {
+  return ALL.slice().sort((a,b) => (a._L - b._L) || (a._a - b._a));
+}
+function startSpiral() {
+  if (reduced) return;
+  const order = chronoOrder();
+  if (!order.length) return;
+  const dur = 700; // ms per node
+  const trail = 5;
+  let t0 = performance.now();
+  function frame(now) {
+    if (!spiralOn) { spiralRAF = requestAnimationFrame(frame); return; }
+    const elapsed = now - t0;
+    const total = order.length * dur;
+    const p = (elapsed % total) / total; // 0..1 over full loop
+    const idx = Math.floor((elapsed % total) / dur);
+    // clear previous
+    world.querySelectorAll('.node.lit').forEach(g => {
+      g.classList.remove('lit');
+      const h = g.querySelector('.spiral-halo');
+      if (h) h.remove();
+    });
+    for (let k = 0; k < trail; k++) {
+      const i = (idx - k + order.length) % order.length;
+      const n = order[i];
+      const g = world.querySelector(`.node[data-uid="${n.uid}"]`);
+      if (!g) continue;
+      g.classList.add('lit');
+      const fade = 1 - k / trail;
+      // spiral hue: shifts across the loop, giving a spiral rainbow
+      const hue = (p * 360 + (n._L || 0) * 42) % 360;
+      const col = `hsla(${hue.toFixed(0)},55%,62%,${(0.12*fade).toFixed(3)})`;
+      const stroke = `hsla(${hue.toFixed(0)},65%,72%,${(0.75*fade).toFixed(3)})`;
+      let halo = g.querySelector('.spiral-halo');
+      if (!halo) {
+        halo = document.createElementNS('http://www.w3.org/2000/svg','circle');
+        halo.setAttribute('class','spiral-halo');
+        halo.style.pointerEvents = 'none';
+        g.insertBefore(halo, g.firstChild);
+      }
+      const bub = g.querySelector('.bubble');
+      const baseR = bub ? (+bub.getAttribute('r') || 7) : (n.depth === 0 ? 22 : 7);
+      halo.setAttribute('r', (baseR * (2.0 + 0.8*fade)).toFixed(1));
+      halo.setAttribute('fill', col);
+      halo.setAttribute('stroke', stroke);
+      halo.setAttribute('stroke-width', (1.2*fade).toFixed(2));
+    }
+    spiralRAF = requestAnimationFrame(frame);
+  }
+  spiralRAF = requestAnimationFrame(frame);
+}
+
 function boot() {
   drawLegend();
   layout(DATA);
   render();
   fit();
   drawCrumbs();
+  startSpiral();
 
   const m = $('#method');
   m.innerHTML = `<b>${META.nodes}</b> nodes · <b>${META.verses}</b> āyāt verified ·
