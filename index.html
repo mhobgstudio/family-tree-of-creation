@@ -131,7 +131,10 @@ body{
 .node.sel .n-lg.hid,.node.hot .n-lg.hid,.node:hover .n-lg.hid{opacity:1!important}
 .node.dim{opacity:.16}
 .node.dim:hover{opacity:.55}
-.ring{fill:none;stroke:rgba(201,162,83,.10);stroke-width:1}
+.ring{fill:none;stroke:rgba(201,162,83,.10);stroke-width:1;cursor:help}
+  .era-tip{opacity:0;transition:opacity .2s;pointer-events:none}
+  .era-tip-bg{fill:#04070c;stroke:#c9a253;stroke-width:1;rx:5}
+  .era-tip-txt{fill:#f2ecdd;font-family:var(--serif);font-size:12.5px;letter-spacing:.04em}
 .ring.major{stroke:rgba(201,162,83,.16);stroke-dasharray:1 7}
 .tick{stroke:rgba(201,162,83,.13);stroke-width:1}
 
@@ -512,12 +515,18 @@ function applyView() {
       r.tip.innerHTML = `<g transform="translate(0,-6)"><rect class="tip-bg" width="${(n.en.length*7.2)+20}" height="30" rx="6"/><text class="tip-txt" y="21">${esc(n.en)}</text></g>`;
     }
   }
-  world.querySelectorAll('.era-lbl').forEach(t => {
-    const d = +t.dataset.ring;
+  world.querySelectorAll('.era-group').forEach(tg => {
+    const d = +tg.dataset.ring;
     const y = -(d * RING) - 8;
     const s = inv;
-    t.setAttribute('y', y);
-    t.setAttribute('transform', `translate(0,${y}) scale(${s}) translate(0,${-y})`);
+    const tx = tg.querySelector('.era-lbl');
+    tx.setAttribute('y', y);
+    tx.setAttribute('transform', `translate(0,${y}) scale(${s}) translate(0,${-y})`);
+    const tip = tg.querySelector('.era-tip');
+    tip.setAttribute('transform', `translate(0,${y}) scale(${s}) translate(0,${-y})`);
+    const bg = tip.querySelector('rect');
+    bg.setAttribute('width', tx.textContent.length * 7.4 + 18);
+    bg.setAttribute('height', 26);
   });
   scheduleDeclutter();
 }
@@ -535,6 +544,20 @@ function fit() {
   }
   fitToContent();
   requestAnimationFrame(declutter);
+}
+
+/* Device orientation: keep era labels upright regardless of device tilt */
+function eraOrientation() {
+  if (window.DeviceOrientationEvent) {
+    window.addEventListener('deviceorientation', (e) => {
+      const b = e.beta !== null ? e.beta : 0;
+      const g = e.gamma !== null ? e.gamma : 0;
+      // Clamp and convert to degrees for rotation around center
+      const rotate = Math.max(-90, Math.min(90, g));
+      world.style.transformOrigin = '50% 50%';
+      world.setAttribute('transform', `translate(${view.x},${view.y}) scale(${view.k}) rotate(${rotate},0,0)`);
+    });
+  }
 }
 
 /* Fits the node geometry inside the chrome-safe area, reserving a margin
@@ -601,6 +624,9 @@ function render() {
     gRings.appendChild(c);
     const era = ERAS.find(e => e.id === d);
     if (era && era.label) {
+      const tg = document.createElementNS(ns,'g');
+      tg.setAttribute('class','era-group');
+      tg.dataset.ring = d;
       const t = document.createElementNS(ns,'text');
       t.setAttribute('x', 0);
       t.setAttribute('y', -(d * RING) - 8);
@@ -610,9 +636,20 @@ function render() {
       t.setAttribute('font-family', 'Inter, sans-serif');
       t.setAttribute('letter-spacing', '0.18em');
       t.setAttribute('class', 'era-lbl');
-      t.dataset.ring = d;
       t.textContent = era.label.toUpperCase();
-      gRings.appendChild(t);
+      tg.appendChild(t);
+      const tip = document.createElementNS(ns,'g');
+      tip.setAttribute('class','era-tip');
+      const bg = document.createElementNS(ns,'rect');
+      bg.setAttribute('class','era-tip-bg');
+      const tx = document.createElementNS(ns,'text');
+      tx.setAttribute('class','era-tip-txt');
+      tx.setAttribute('y', 20);
+      tx.textContent = era.label.toUpperCase();
+      tip.appendChild(bg); tip.appendChild(tx); tg.appendChild(tip);
+      tg.addEventListener('mouseenter', () => tip.style.opacity = '1');
+      tg.addEventListener('mouseleave', () => tip.style.opacity = '0');
+      gRings.appendChild(tg);
     }
   }
   world.appendChild(gRings);
